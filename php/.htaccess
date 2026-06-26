@@ -1,0 +1,16 @@
+# Impexcor Coffee — React SPA routing (XAMPP)
+# This folder's contents go to:  xampp/htdocs/impexcor/
+# Frontend at  http://localhost/impexcor/  ·  API at  http://localhost/impexcor/api/
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /impexcor/
+
+    # Let Apache serve real files and directories (assets/, api/, ...) as-is.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else falls back to the SPA entry point for client-side routing.
+    RewriteRule ^ index.html [L]
+</IfModule>
