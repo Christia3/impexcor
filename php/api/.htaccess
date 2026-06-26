@@ -1,0 +1,28 @@
+# Impexcor Coffee API — Apache front-controller routing (XAMPP)
+# Drop this folder at:  xampp/htdocs/impexcor/api/
+# so the API is reachable at  http://localhost/impexcor/api/...
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Ensure the Authorization header reaches PHP (some Apache builds strip it).
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Never serve PHP source (config.php, src/*) directly — funnel to the
+    # front controller instead.
+    RewriteCond %{REQUEST_URI} !/index\.php$
+    RewriteRule \.php$ index.php [L]
+
+    # Route all non-file requests to the front controller.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Defense in depth: block direct browsing of the source directory.
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(config)\.php$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
